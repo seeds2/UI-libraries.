@@ -1,0 +1,594 @@
+--aetherlib
+loadstring(game:HttpGet("https://pastebin.com/raw/VCvUXzPx"))() 
+
+local Aether = _G.AetherLib
+
+local Window = Aether:CreateWindow({Title = "AetherLib", Width = 800, Height = 500})
+Aether:AnimateWindow(Window)
+Aether:StartParticles(Window)
+
+local MainTab = Window:CreateTab({Name = "Main", Icon = "🏠"})
+local MainSection = MainTab:CreateSection("Testing")
+
+MainSection:CreateLabel("AetherLib")
+
+MainSection:CreateParagraph({
+    Title = "Welcome",
+    Content = "If you can see this paragraph, the library is working perfectly."
+})
+
+MainSection:CreateButton({
+    Name = "Notification Test",
+    Callback = function()
+        Aether:Notify({Title = "Success", Content = "Button clicked!", Duration = 3, Type = "success"})
+    end
+})
+
+local Toggle = MainSection:CreateToggle({
+    Name = "toggle",
+    Flag = "toggle",
+    CurrentValue = false,
+    Callback = function(Value) print("Toggle:", Value) end
+})
+
+MainSection:CreateSlider({
+    Name = "WalkSpeed",
+    Min = 16,
+    Max = 100,
+    Default = 16,
+    Flag = "WalkSpeed",
+    Callback = function(Value) print("Speed:", Value) end
+})
+
+MainSection:CreateInput({
+    Placeholder = "Type something...",
+    Callback = function(Text) print("Input:", Text) end
+})
+
+MainSection:CreateDropdown({
+    Options = {"Option 1", "Option 2", "Option 3"},
+    CurrentOption = "Option 1",
+    Callback = function(Value) print("Dropdown:", Value) end
+})
+
+MainSection:CreateKeybind({
+    Default = Enum.KeyCode.RightShift,
+    Callback = function() print("Keybind pressed!") end
+})
+
+local SettingsTab = Window:CreateTab({Name = "Settings", Icon = "⚙️"})
+local SettingsSection = SettingsTab:CreateSection("Configs")
+
+SettingsSection:CreateButton({
+    Name = "Save Config",
+    Callback = function() Aether:SaveConfig("AetherTest") end
+})
+
+SettingsSection:CreateButton({
+    Name = "Load Config",
+    Callback = function() Aether:LoadConfig("AetherTest") end
+})
+
+--nebulalib
+loadstring(game:HttpGet("https://pastebin.com/raw/QeFbNHUU"))()
+
+local cl = _G.CommandLib  
+
+
+cl:SetTheme({
+    TextColor = Color3.fromRGB(255, 200, 50),
+    Prompt = "PS>:"
+})
+
+
+local term = cl:CreateWindow({
+    Title = "My Terminal",
+    Width = 700,
+    Height = 350
+})
+
+
+local visible = true
+game:GetService("UserInputService").InputBegan:Connect(function(input, gpe)
+    if gpe then return end
+    if input.KeyCode == Enum.KeyCode.RightShift then
+        visible = not visible
+        term.Main.Visible = visible
+    end
+end)
+
+term:AddCommand("echo", function(text)
+    local msg = text:match("^echo%s+(.+)")
+    if msg then
+        term:Log(msg)
+    else
+        term:Log("Usage: echo <message>")
+    end
+end)
+
+term:AddCommand("clear", function()
+    for _, child in ipairs(term.Output:GetChildren()) do
+        if child:IsA("TextLabel") then child:Destroy() end
+    end
+end)
+
+term:AddCommand("help", function()
+    term:Log("Commands: echo, clear, help")
+end)
+
+term:Log("Welcome! Type 'help'.")
+
+--blossomlib
+loadstring(game:HttpGet("https://pastebin.com/raw/41GqDkve"))()
+
+local Bloom = _G.BlossomLib
+local Window = Bloom:CreateWindow({Title = "🌸 Blossom Hub", Width = 780, Height = 500})
+Bloom:AnimateWindow(Window)
+
+local mainTab = Window:CreateTab({Name = "Home", Icon = "🏠"})
+local sec = mainTab:CreateSection("🌸 Main")
+sec:CreateToggle({Name = "Kill Aura", Flag = "KillAura", Callback = function(v) end})
+sec:CreateSlider({Name = "Speed", Min = 16, Max = 200, Default = 16})
+sec:CreateButton({Name = "Click Me 💖", Callback = function() Bloom:Notify({Title = "Hi!", Content = "Button pressed!", Type = "success"}) end})
+
+local toolsTab = Window:CreateTab({Name = "Tools", Icon = "🔧"})
+local tsec = toolsTab:CreateSection("🔧 Tools")
+tsec:CreateDropdown({Options = {"Pink", "Lavender", "Mint"}, CurrentOption = "Pink"})
+tsec:CreateKeybind({Default = Enum.KeyCode.RightShift, Callback = function() print("Keybind!") end})
+tsec:CreateInput({Placeholder = "Type something cute..."})
+
+Bloom:Notify({Title = "Blossom Ready!", Content = "Enjoy the pastel life! 💕", Duration = 4, Type = "success"})
+
+--voidlib
+loadstring(game:HttpGet("https://pastebin.com/raw/ymUZPkjC"))()
+
+local Void = _G.VoidLib
+local win = Void:CreateWindow({Title = "void.exe", Width = 780, Height = 500})
+Void:AnimateWindow(win)
+
+local mainTab = win:CreateTab({Name = "MAIN", Icon = ">"})
+local sec = mainTab:CreateSection("TOGGLES")
+sec:CreateToggle({Name = "Kill Aura", Flag = "KillAura", Callback = function(v) end})
+sec:CreateSlider({Name = "Speed", Min = 16, Max = 200, Default = 16})
+sec:CreateButton({Name = "EXECUTE", Callback = function() Void:Notify({Title = "DONE", Content = "Action executed.", Type = "success"}) end})
+
+local io = mainTab:CreateSection("I/O")
+io:CreateInput({Placeholder = "command..."})
+io:CreateDropdown({Options = {"Option_1", "Option_2"}, CurrentOption = "Option_1"})
+io:CreateKeybind({Default = Enum.KeyCode.RightShift, Callback = function() print("Key pressed") end})
+io:CreateParagraph({Title = "NOTE", Content = "This is a minimal OLED UI library. No rounded corners, pure function."})
+
+Void:Notify({Title = "VOID LOADED", Content = "System ready.", Duration = 3})
+
+
+loadstring(game:HttpGet("https://pastebin.com/raw/Gsm1ML32"))()
+
+local Astral = _G.AstralLib
+if not Astral then
+    warn("AstralLib not loaded! Execute the library first.")
+    return
+end
+
+--astrallib
+local Window = Astral:CreateWindow({
+    Title = "🌌 ASTRAL HUB",
+    Width = 800,
+    Height = 520
+})
+
+
+Astral:AnimateWindow(Window)
+
+
+local MainTab = Window:CreateTab({Name = "Main", Icon = "🌠"})
+local VisualTab = Window:CreateTab({Name = "Visual", Icon = "👁️"})
+local SettingsTab = Window:CreateTab({Name = "Settings", Icon = "⚙️"})
+
+local mainSec = MainTab:CreateSection("Features")
+mainSec:CreateToggle({
+    Name = "Kill Aura",
+    Flag = "KillAura",
+    Callback = function(value)
+        Astral:Notify({
+            Title = "Kill Aura",
+            Content = value and "Activated" or "Deactivated",
+            Type = value and "success" or "warning"
+        })
+    end
+})
+
+mainSec:CreateSlider({
+    Name = "Speed",
+    Min = 16,
+    Max = 200,
+    Default = 16,
+    Flag = "Speed"
+})
+
+mainSec:CreateButton({
+    Name = "Execute Action",
+    Callback = function()
+        Astral:Notify({
+            Title = "Action",
+            Content = "Button pressed!",
+            Duration = 3,
+            Type = "success"
+        })
+    end
+})
+
+local ioSec = MainTab:CreateSection("Input / Output")
+ioSec:CreateInput({
+    Placeholder = "Type something...",
+    Callback = function(text)
+        print("Input:", text)
+    end
+})
+
+ioSec:CreateDropdown({
+    Options = {"Option Alpha", "Option Beta", "Option Gamma"},
+    CurrentOption = "Option Alpha",
+    Callback = function(choice)
+        Astral:Notify({
+            Title = "Dropdown",
+            Content = "Selected: " .. choice,
+            Duration = 2
+        })
+    end
+})
+
+ioSec:CreateKeybind({
+    Default = Enum.KeyCode.RightShift,
+    Callback = function()
+        print("Keybind pressed!")
+    end
+})
+
+local visualSec = VisualTab:CreateSection("ESP")
+visualSec:CreateToggle({
+    Name = "Player ESP",
+    Flag = "ESP",
+    Callback = function(value) end
+})
+
+visualSec:CreateParagraph({
+    Title = "About ESP",
+    Content = "When enabled, nearby players will have a neon glow and information displayed."
+})
+
+
+local settingsSec = SettingsTab:CreateSection("Config")
+settingsSec:CreateLabel("Manage your settings below.")
+settingsSec:CreateButton({
+    Name = "Save Config",
+    Callback = function()
+        Astral:SaveConfig("AstralProfile")
+        Astral:Notify({
+            Title = "Config",
+            Content = "Settings saved!",
+            Type = "success"
+        })
+    end
+})
+settingsSec:CreateButton({
+    Name = "Load Config",
+    Callback = function()
+        Astral:LoadConfig("AstralProfile")
+        Astral:Notify({
+            Title = "Config",
+            Content = "Settings loaded!",
+            Type = "success"
+        })
+    end
+})
+
+
+Astral:Notify({
+    Title = "ASTRAL READY",
+    Content = "System initialised. All modules online.",
+    Duration = 4,
+    Type = "success"
+})
+
+
+--arcanumlib
+loadstring(game:HttpGet("https://pastebin.com/raw/jzs2hnvj"))()
+
+local Arcanum = _G.ArcanumLib
+if not Arcanum then
+    warn("ArcanumLib not loaded! Execute the library first.")
+    return
+end
+
+
+local Window = Arcanum:CreateWindow({
+    Title = "ARCANUM",
+    Width = 800,
+    Height = 520
+})
+
+Arcanum:AnimateWindow(Window)
+
+local MainTab = Window:CreateTab({Name = "Main", Icon = "ᛟ"})
+local CombatTab = Window:CreateTab({Name = "Combat", Icon = "ᚱ"})
+local SettingsTab = Window:CreateTab({Name = "Settings", Icon = "ᛗ"})
+
+
+local mainSec = MainTab:CreateSection("✦ General Powers ✦")
+mainSec:CreateToggle({
+    Name = "Kill Aura",
+    Flag = "KillAura",
+    Callback = function(value)
+        Arcanum:Notify({
+            Title = "Kill Aura",
+            Content = value and "The aura awakens!" or "The aura slumbers.",
+            Type = value and "success" or "warning"
+        })
+    end
+})
+
+mainSec:CreateSlider({
+    Name = "Walk Speed",
+    Min = 16,
+    Max = 200,
+    Default = 16,
+    Flag = "Speed"
+})
+
+mainSec:CreateButton({
+    Name = "Cast Spell",
+    Callback = function()
+        Arcanum:Notify({
+            Title = "Spell Cast",
+            Content = "Your magic surges forth!",
+            Duration = 3,
+            Type = "success"
+        })
+    end
+})
+
+local ioSec = MainTab:CreateSection("✦ Runic Input ✦")
+ioSec:CreateInput({
+    Placeholder = "Type a rune...",
+    Callback = function(text)
+        print("Rune inscribed:", text)
+    end
+})
+
+ioSec:CreateDropdown({
+    Options = {"ᚠ Fehu (Wealth)", "ᚢ Uruz (Strength)", "ᚦ Thurisaz (Giant)"},
+    CurrentOption = "ᚠ Fehu (Wealth)",
+    Callback = function(choice)
+        Arcanum:Notify({
+            Title = "Rune Selected",
+            Content = "You chose: " .. choice,
+            Duration = 2
+        })
+    end
+})
+
+ioSec:CreateKeybind({
+    Default = Enum.KeyCode.RightShift,
+    Callback = function()
+        print("Keybind activated!")
+    end
+})
+
+
+local aimSec = CombatTab:CreateSection("✦ Battle Magic ✦")
+aimSec:CreateToggle({
+    Name = "Aimbot",
+    Flag = "Aimbot",
+    Callback = function(value) end
+})
+
+aimSec:CreateSlider({
+    Name = "Aim Distance",
+    Min = 5,
+    Max = 50,
+    Default = 16
+})
+
+aimSec:CreateLabel("✦ Passive Enhancements ✦")
+aimSec:CreateToggle({
+    Name = "Death Touch",
+    Flag = "DeathTouch"
+})
+
+aimSec:CreateParagraph({
+    Title = "ᛞ Death Touch",
+    Content = "Any enemy you touch will be instantly struck by arcane force. Use with caution."
+})
+
+
+local configSec = SettingsTab:CreateSection("✦ Configurations ✦")
+configSec:CreateButton({
+    Name = "Save Grimoire",
+    Callback = function()
+        Arcanum:SaveConfig("ArcanumProfile")
+        Arcanum:Notify({
+            Title = "Grimoire Saved",
+            Content = "Your incantations are recorded.",
+            Type = "success"
+        })
+    end
+})
+
+configSec:CreateButton({
+    Name = "Load Grimoire",
+    Callback = function()
+        Arcanum:LoadConfig("ArcanumProfile")
+        Arcanum:Notify({
+            Title = "Grimoire Loaded",
+            Content = "Your powers have been restored.",
+            Type = "success"
+        })
+    end
+})
+
+configSec:CreateLabel("✦ Arcane Sound Test ✦")
+configSec:CreateButton({
+    Name = "Ring Mystic Chime",
+    Callback = function()
+        Arcanum:Notify({
+            Title = "Chime",
+            Content = "Did you hear the magic?",
+            Duration = 2,
+            Type = "info"
+        })
+    end
+})
+
+Arcanum:Notify({
+    Title = "ARCANUM READY",
+    Content = "The veil between worlds has thinned. You may now weave your spells.",
+    Duration = 5,
+    Type = "success"
+})
+
+--xenolib
+loadstring(game:HttpGet("https://pastebin.com/raw/ugXNHTaA"))()
+
+local Xeno = _G.XenoLib
+local win = Xeno:CreateWindow({Title = "XENO ORGANISM", Width = 800, Height = 520})
+Xeno:AnimateWindow(win)
+
+local mainTab = win:CreateTab({Name = "Infest", Icon = "⎔"})
+local sec = mainTab:CreateSection("╼ Parasitic Abilities ╾")
+sec:CreateToggle({Name = "Kill Aura", Flag = "KillAura", Callback = function(v) end})
+sec:CreateSlider({Name = "Metabolic Speed", Min = 16, Max = 200, Default = 16})
+sec:CreateButton({Name = "Inject Spores", Callback = function() Xeno:Notify({Title = "Injection", Content = "Spores released.", Type = "success"}) end})
+
+local bioTab = win:CreateTab({Name = "Evolve", Icon = "⌬"})
+local evoSec = bioTab:CreateSection("╼ Mutations ╾")
+evoSec:CreateToggle({Name = "Chitin Armor", Flag = "GodMode", Callback = function(v) end})
+evoSec:CreateDropdown({Options = {"Acid Blood", "Webbing", "Tendrils"}, CurrentOption = "Acid Blood"})
+evoSec:CreateKeybind({Default = Enum.KeyCode.RightShift, Callback = function() print("Mutation triggered") end})
+
+Xeno:Notify({Title = "LIFEFORM ACTIVE", Content = "You are the apex predator.", Duration = 4, Type = "success"})
+
+--solarlib
+loadstring(game:HttpGet("https://pastebin.com/raw/0Mjp1sfn"))()
+
+local Solar = _G.SolarLib
+if not Solar then
+    warn("SolarLib not loaded! Execute the library first.")
+    return
+end
+
+-- Create the window
+local Window = Solar:CreateWindow({
+    Title = "SOLAR v1",
+    Width = 800,
+    Height = 520
+})
+
+Solar:AnimateWindow(Window)
+
+local MainTab = Window:CreateTab({Name = "Main", Icon = "✦"})
+local VisualTab = Window:CreateTab({Name = "Visual", Icon = "👁"})
+local ConfigTab = Window:CreateTab({Name = "Config", Icon = "⚙"})
+
+local mainSec = MainTab:CreateSection("Features")
+mainSec:CreateToggle({
+    Name = "Kill Aura",
+    Flag = "KillAura",
+    Callback = function(value)
+        Solar:Notify({
+            Title = "Kill Aura",
+            Content = value and "Enabled" or "Disabled",
+            Type = value and "success" or "warning"
+        })
+    end
+})
+
+mainSec:CreateSlider({
+    Name = "Walk Speed",
+    Min = 16,
+    Max = 200,
+    Default = 16,
+    Flag = "Speed"
+})
+
+mainSec:CreateButton({
+    Name = "Execute",
+    Callback = function()
+        Solar:Notify({
+            Title = "Action",
+            Content = "Button pressed!",
+            Duration = 3,
+            Type = "success"
+        })
+    end
+})
+
+local ioSec = MainTab:CreateSection("Input / Output")
+ioSec:CreateInput({
+    Placeholder = "Type something...",
+    Callback = function(text)
+        print("Input:", text)
+    end
+})
+
+ioSec:CreateDropdown({
+    Options = {"Option A", "Option B", "Option C"},
+    CurrentOption = "Option A",
+    Callback = function(choice)
+        Solar:Notify({
+            Title = "Dropdown",
+            Content = "Selected: " .. choice,
+            Duration = 2
+        })
+    end
+})
+
+ioSec:CreateKeybind({
+    Default = Enum.KeyCode.RightShift,
+    Callback = function()
+        print("Keybind pressed!")
+    end
+})
+
+local visualSec = VisualTab:CreateSection("ESP")
+visualSec:CreateToggle({
+    Name = "Player ESP",
+    Flag = "ESP",
+    Callback = function(value) end
+})
+
+visualSec:CreateParagraph({
+    Title = "About ESP",
+    Content = "Highlights players with a sleek overlay."
+})
+
+local configSec = ConfigTab:CreateSection("Profiles")
+configSec:CreateLabel("Manage your settings.")
+configSec:CreateButton({
+    Name = "Save Config",
+    Callback = function()
+        Solar:SaveConfig("SolarProfile")
+        Solar:Notify({
+            Title = "Config",
+            Content = "Settings saved!",
+            Type = "success"
+        })
+    end
+})
+configSec:CreateButton({
+    Name = "Load Config",
+    Callback = function()
+        Solar:LoadConfig("SolarProfile")
+        Solar:Notify({
+            Title = "Config",
+            Content = "Settings loaded!",
+            Type = "success"
+        })
+    end
+})
+
+Solar:Notify({
+    Title = "SOLAR READY",
+    Content = "All systems online.",
+    Duration = 4,
+    Type = "success"
+})
